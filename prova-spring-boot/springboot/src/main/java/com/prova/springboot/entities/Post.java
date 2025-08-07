@@ -13,7 +13,7 @@ public class Post {
     private Integer id;
 
     private String conteudo;
-    private LocalDate dataCriacao;
+    private LocalDateTime dataCriacao;
 
     @ManyToOne()
     @JoinColumn(name = "usuario_id")
@@ -35,11 +35,11 @@ public class Post {
         this.conteudo = conteudo;
     }
 
-    public LocalDate getDataCriacao() {
+    public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
-    public void setDataCriacao(LocalDate dataCriacao) {
+    public void setDataCriacao(LocalDateTime dataCriacao) {
         this.dataCriacao = dataCriacao;
     }
 

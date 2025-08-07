@@ -1,0 +1,22 @@
+meta {
+  name: criar_usuario
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/usuarios
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "Christofer Dalpiaz",
+    "email": "antigo@gmail.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

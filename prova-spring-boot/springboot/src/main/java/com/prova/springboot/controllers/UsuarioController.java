@@ -1,6 +1,6 @@
 package com.prova.springboot.controllers;
-import com.prova.springboot.dtos.Usuario.UsuarioRequestDTO;
-import com.prova.springboot.dtos.Usuario.UsuarioResponseDTO;
+import com.prova.springboot.dtos.usuario.UsuarioRequestDTO;
+import com.prova.springboot.dtos.usuario.UsuarioResponseDTO;
 import com.prova.springboot.entities.Post;
 import com.prova.springboot.entities.Usuario;
 import com.prova.springboot.repository.PostRepository;

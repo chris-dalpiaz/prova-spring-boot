@@ -1,18 +1,16 @@
 package com.prova.springboot.controllers;
-import com.prova.springboot.dtos.Post.PostRequestDTO;
-import com.prova.springboot.dtos.Post.PostResponseDTO;
-import com.prova.springboot.dtos.Usuario.UsuarioResponseDTO;
+import com.prova.springboot.dtos.post.PostRequestDTO;
+import com.prova.springboot.dtos.post.PostResponseDTO;
 import com.prova.springboot.entities.Comentario;
 import com.prova.springboot.entities.Curtida;
 import com.prova.springboot.entities.Post;
-import com.prova.springboot.entities.Usuario;
 import com.prova.springboot.repository.ComentarioRepository;
 import com.prova.springboot.repository.CurtidaRepository;
 import com.prova.springboot.repository.PostRepository;
 import com.prova.springboot.repository.UsuarioRepository;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -45,7 +43,7 @@ public class PostController {
     public PostResponseDTO adicionarPost(@RequestBody PostRequestDTO request) {
         Post novo = new Post();
 
-        novo.setDataCriacao(LocalDate.now());
+        novo.setDataCriacao(LocalDateTime.now());
         novo.setConteudo(request.getConteudo());
         novo.setUsuario(usuarioRepository.findById(request.getIdUsuario()).get());
 

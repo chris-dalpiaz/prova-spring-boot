@@ -1,0 +1,15 @@
+meta {
+  name: listar_postagens_usuario
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8080/usuarios/1/posts
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
