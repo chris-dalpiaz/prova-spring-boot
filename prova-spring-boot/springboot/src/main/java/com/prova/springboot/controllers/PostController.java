@@ -1,10 +1,15 @@
 package com.prova.springboot.controllers;
+import com.prova.springboot.dtos.Post.PostRequestDTO;
+import com.prova.springboot.dtos.Post.PostResponseDTO;
+import com.prova.springboot.dtos.Usuario.UsuarioResponseDTO;
 import com.prova.springboot.entities.Comentario;
 import com.prova.springboot.entities.Curtida;
 import com.prova.springboot.entities.Post;
+import com.prova.springboot.entities.Usuario;
 import com.prova.springboot.repository.ComentarioRepository;
 import com.prova.springboot.repository.CurtidaRepository;
 import com.prova.springboot.repository.PostRepository;
+import com.prova.springboot.repository.UsuarioRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -17,11 +22,13 @@ public class PostController {
     private final ComentarioRepository comentarioRepository;
     private final PostRepository postRepository;
     private final CurtidaRepository curtidaRepository;
+    private final UsuarioRepository usuarioRepository;
 
-    public PostController(ComentarioRepository comentarioRepository, PostRepository postRepository, CurtidaRepository curtidaRepository) {
+    public PostController(ComentarioRepository comentarioRepository, PostRepository postRepository, CurtidaRepository curtidaRepository, UsuarioRepository usuarioRepository) {
         this.comentarioRepository = comentarioRepository;
         this.postRepository = postRepository;
         this.curtidaRepository = curtidaRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     @GetMapping
@@ -35,11 +42,16 @@ public class PostController {
     }
 
     @PostMapping
-    public Post criarPost(@RequestBody Post post) {
+    public PostResponseDTO adicionarPost(@RequestBody PostRequestDTO request) {
+        Post novo = new Post();
 
-        post.setDataCriacao(LocalDate.now());
-        this.postRepository.save(post);
-        return post;
+        novo.setDataCriacao(LocalDate.now());
+        novo.setConteudo(request.getConteudo());
+        novo.setUsuario(usuarioRepository.findById(request.getIdUsuario()).get());
+
+        this.postRepository.save(novo);
+
+        return new PostResponseDTO(novo);
     }
 
     @GetMapping("/{idPost}/comentarios")

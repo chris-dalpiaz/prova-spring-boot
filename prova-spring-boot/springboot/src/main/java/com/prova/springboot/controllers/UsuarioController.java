@@ -1,4 +1,6 @@
 package com.prova.springboot.controllers;
+import com.prova.springboot.dtos.Usuario.UsuarioRequestDTO;
+import com.prova.springboot.dtos.Usuario.UsuarioResponseDTO;
 import com.prova.springboot.entities.Post;
 import com.prova.springboot.entities.Usuario;
 import com.prova.springboot.repository.PostRepository;
@@ -31,10 +33,15 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public Usuario criarAluno(@RequestBody Usuario usuario) {
-        usuario.setDataCadastro(LocalDate.now());
-        this.usuarioRepository.save(usuario);
-        return usuario;
+    public UsuarioResponseDTO adicionarUsuario(@RequestBody UsuarioRequestDTO request) {
+        Usuario novo = new Usuario();
+        novo.setDataCadastro(LocalDate.now());
+        novo.setNome(request.getNome());
+        novo.setEmail(request.getEmail());
+
+        this.usuarioRepository.save(novo);
+
+        return new UsuarioResponseDTO(novo);
     }
 
     @PutMapping("/{idUsuario}")
