@@ -1,0 +1,24 @@
+meta {
+  name: criar_post
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/posts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "conteudo": "a volta dos que não foram",
+    "usuario":{
+      "id": 2
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

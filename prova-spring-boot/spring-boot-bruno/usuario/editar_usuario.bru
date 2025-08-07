@@ -1,0 +1,22 @@
+meta {
+  name: editar_usuario
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/usuarios/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "Roberto",
+    "email": "eeae@gmail.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

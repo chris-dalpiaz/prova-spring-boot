@@ -1,0 +1,15 @@
+meta {
+  name: listar_curtidas_post
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8080/posts/2/curtidas
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
